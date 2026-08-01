@@ -1,1 +1,8 @@
-target/
+/target/
+dependency-reduced-pom.xml
+/nbproject/private/
+/nbactions.xml
+.idea/
+*.iml
+.DS_Store
+EOF
