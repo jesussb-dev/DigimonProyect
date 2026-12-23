@@ -1,130 +1,90 @@
-# DigimonProyect
-## Introducción
-Nuestra aplicación accede a una api sobre digimon, y nos permite extraer los datos de la misma y exponérselos al usuario en un formato legible. Tambien permite la creación de usuarios, y el inicio de sesión del mismo para la gestión de su propia lista de digimon.
-### Postman
-Usamos la aplicación postman para acceder a la api y estudiarla, observando de que está compuesta, para la creación de los POJOs necesarios para nuestra aplicación, como puede ser la clase digimon y todos us atributos, asi como para la correcta extracción de datos de la misma usando GSON.
-## Funcionalidades
-### Sesiones de Usuario
-El programa permite crear usuarios, con un nombre de usuario y una contraseña, así como iniciar sesión con los mismos. Todos los usuarios tienen la capacidad de visualizar la información de los digimon, así como de buscarlos por su nombre, aún sin haber iniciado sesión. 
-Para crear un usuario, debemos abrir el menú options, y entrar en el apartado de sesión.
+<h1 align="center"><img src="docs/imagenes/cabecera.svg" alt="DigimonProyect" width="100%"></h1>
 
-![](img/LogIn1.PNG)
+<p align="center"><strong>Search any Digimon, follow its evolutions and build your own list</strong></p>
 
-Una vez dentro, introduciremos el nombre de usuario y la contraseña que el usuario desee.
+<p align="center">
+  <a href="README.md"><img src="docs/imagenes/idiomas/en-actual.svg" alt="English" height="32"></a>
+  <a href="README.es.md"><img src="docs/imagenes/idiomas/es.svg" alt="Español" height="32"></a>
+  <a href="README.fr.md"><img src="docs/imagenes/idiomas/fr.svg" alt="Français" height="32"></a>
+  <a href="README.de.md"><img src="docs/imagenes/idiomas/de.svg" alt="Deutsch" height="32"></a>
+  <a href="README.pt.md"><img src="docs/imagenes/idiomas/pt.svg" alt="Português" height="32"></a>
+</p>
 
-![](img/LogIn2.PNG)
+Desktop application in Java Swing that looks up Digimon in [Digi-API](https://digi-api.com): their image, description,
+skills and evolutions. With an account you also keep a personal list, where you can edit them however you like. The
+interface is in English.
 
-Para poder crear la cuenta, los dos campos deben estar rellenados, y el usuario no debe existir previamente.
+![Searching for Agumon, reading its card and jumping to one of its evolutions](docs/imagenes/busqueda.webp)
 
-![](img/LogIn3.PNG)
+*From the search to the card, and from the card to an evolution. The wait while the evolutions load has been cut.*
 
-Cuando hayamos creado el usuario correctamente, la aplicación nos pedirá iniciar sesión.
+## What it does
 
-![](img/LogIn4.PNG)
+- **Search.** Type a Digimon's name and its image and fields appear.
+- **Full card.** Description, skills, attributes, levels, types, year of release and whether it has the X-Antibody.
+- **Evolutions.** The next and the prior ones, each with its image and condition. You can jump to any of them and carry
+  on from there.
+- **Accounts.** Sign up with a username and password. Searching does not need one.
+- **Personal list.** Add the Digimon you find, clone them, create new ones and change any of their details.
 
-Para iniciar sesión, accederemos al apartado session desde el menú options, introduciremos un usuario existente así como su contraseña, y pulsamos el botón de iniciar sesión.
+### The personal list
 
-![](img/LogIn5.PNG)
+![Signing up, adding Omegamon to the list and giving it a nickname](docs/imagenes/lista.webp)
 
-Para iniciar sesión es necesario que el usuario exista, y que la contraseña que introduzcamos sea la que está relacionada con ese usuario. 
+*Signing up, adding Omegamon and giving it a nickname. Everything is saved when you change it.*
 
-![](img/LogIn6.PNG)
+“Modify…” changes the selected cell. Name, nickname and date are typed in; for the image, the skills or the evolutions,
+you type another Digimon's name and they are copied from it. That is how you make your own.
 
-Una vez iniciada sesión, podremos acceder a todas las funcionalidades de la aplicación.
-Si no iniciamos sesión, podremos buscar Digimon y acceder a su información, pero no podremos introducirlos en la lista personal, ni ver está misma ya que no hemos introducido un usuario, y por lo tanto no tenemos una lista a la que acceder.
-### Busqueda de Digimon
-La opción principal del programa sería la búsqueda de Digimons a traves de la API (https://digi-api.com/api/v1/digimon), esta funcionalidad podra ser usada con o sin usuario registrado pero con un usuario no registrado el usuario poseera ciertas restricciones que se explicaran mas adelante:
-A esta funcionalidad del programa podremos acceder desde el menú “options” de la ventana principal del programa, se accede pulsando en la opción “DigimonAPI”:
+The images were recorded with the application running against the real API.
 
-![](img/DigimonSearch4.png)
+## Installation
 
-Después de esto, dependiendo de que tengamos un usuario introducido o no, nos saldrá un JOptionPane que nos dará un aviso de que no hemos introducido ningún usuario en caso de que no lo hayamos:
+You need **JDK 17** or later (tested with 25), **Maven** and an Internet connection:
 
-![](img/DigimonSearch2.png)
+```bash
+git clone https://github.com/jesussb-dev/DigimonProyect
+cd DigimonProyect
+mvn package
+java -jar target/DigimonProyect.jar
+```
 
-Al darle a “Ok”, nos transportará a la ventana “DigimonJDialog.java”  en la cual te permitirá buscar por nombre un digimon:
+There is nothing to configure: no database and no key for the API.
 
- ![](img/DigimonSearch3.png)
- 
-Esta ventana estará controlada por “DigimonJDialogController.java”, el cual se encargará de las funcionalidades de los elementos del diálogo.
-Cuando pulsemos en el botón buscar, se mostrará una imagen del digimon obtenida de su API junto con las facciones a las que este mismo pertenece, además, habilitará dos botones, El de “Show Information” y el más importante: “Add to list”, este botón sólo estará disponible si se ha introducido un usuario, si no, simplemente no se podrá usar su función. 
-El botón “Search”, guardará el digimon buscado en una variable interna para su uso, si le damos a “Add to List”, este variable Digimon se introducirá a la lista personal del usuario y se guardará para su modificación y manejo del usuario:
+## Getting started
 
-![](img/DigimonSearch1.png)
+1. **Search:** “Options” → “DigimonAPI..”, type `Agumon` and press “Search”. If you have not logged in, it warns you and
+   lets you carry on.
+2. **See its card** with “Show information…” and its evolutions with “Show evolution chain…”. Popular Digimon take a few
+   seconds, because the image of each evolution is downloaded.
+3. **Create your account** in “Options” → “Session..”: fill in both fields, press “Sign Up” and then log in with “Log In”.
+4. **Fill your list** with “Add to list” and open it in “Options” → “Personal list..”.
 
-El botón “Show Information…”  nos llevara a otro diálogo el cúal nos mostrará toda la información de ese Digimon obtenida desde la API, desde su descripción hasta sus habilidades:
-![](img/DigimonSearch5.png)
+## Your data
 
-Desde esta ventana podremos acceder al botón “Show Evolution chain…”, si pulsamos este botón, nos llevará al último diálogo de esta sección:
-![](img/DigimonSearch6.png)
+The accounts and lists are saved in `users.ser`, in the folder you start the application from. The passwords are kept
+**unencrypted**, so do not use one you have anywhere else. To start from scratch, delete that file.
 
-Este diálogo nos dará acceso a un JTabbedPane con dos tablas, una para las evoluciones y otra para las preevoluciones, cada una con sus correspondientes condiciones, a la cúal podremos acceder de forma completa con el botón “Show info…” y con el botón “Go to digimon…” nos volverá al diálogo principal de la ventana para buscar ese Digimon y acceder a su información.
+## How it is made
 
-### Lista personal de Digimon
+It follows the MVC pattern, in `src/main/java/com/mycompany/digimonproyect/`:
 
-La 3ra opción disponible en nuestro programa sería la lista personal.
+| Folder | What is in it |
+|---|---|
+| `model/` | The Digimon as the API returns it, and the users with their lists |
+| `view/` | The Swing windows, designed with NetBeans |
+| `controller/` | One controller per window |
+| `service/` | The connection to Digi-API, with [Gson](https://github.com/google/gson) |
 
-![](img/listaPersonal_00.png)
+The [original project report](docs/memoria.md) (in Spanish) explains each window and how the work was shared out.
 
-En esta lista, el usuario será capaz de encontrar los digimons que haya decidido almacenar mientras estaba utilizando la funcionalidad de nuestra aplicación de buscar digimons.
+## Authors
 
-![](img/listaPersonal_01.png)
+- **Adán Otero López** ([@Anonymous180937642012](https://github.com/Anonymous180937642012)): the personal list, and
+  creating, editing and deleting Digimon.
+- **Jesús Santos Baquero** ([@jesussb-dev](https://github.com/jesussb-dev)): the access to the API, the search, the card
+  and the evolutions.
+- **Jose Carlos Domínguez Figueiras** ([@a24josedf](https://github.com/a24josedf)): the accounts and logging in.
 
-Adicionalmente, este puede cambiar toda la información de cada digimon personal, desde simples como el nombre o su apodo a más complejas como la imagen, o las habilidades, en la versión actual del programa para los cambios de atributos complejos, el usuario, debe de introducir el nombre de un digimon, de el cual, el digimon de la lista, obtendrá susodichos atributos.
-
-![](img/listaPersonal_02_01.png) ![](img/listaPersonal_02_02.png)
-
-También es posible eliminar digimon de la lista:
-
-![](img/listaPersonal_03_01.png) ![](img/listaPersonal_03_02.png)
-
-Clonar ya existentes:
-
-![](img/listaPersonal_04.png)
-
-Mostrar los campos para facilitar su comprensión:
-
-![](img/listaPersonal_05.png)
-
-Como crear un Digimon por defecto para modificar:
-
-![](img/listaPersonal_06.png)
-
-## Mejoras
-- Sesiones de usuario
-    - Introducción de opción de eliminar usuario, en caso de comercializar, para seguir con la ley protección de datos.
-    - Visualización de fecha y hora de último inicio de sesión.
-- Búsqueda de Digimon
-    - Mejor visualización de los diálogos, más estéticos.
-    - Poder acceder a las evoluciones sin tiempo de carga o espera.
-    - Cierre de ciertas ventanas según abras más diálogos en caso de que el usuario habrá demasiadas.
-- Lista personal de Digimon:
-    - Una segunda opción de crear Digimon para expertos de la saga, que permita agregar características una a una, en vez de adquirirlas de otro digimon.
-
-## Reparto de tareas
-- Adán Otero López
-    - Funcionalidades como crear, modificar y eliminar Digimon; presentes en la vista lista personal.
-    - Ventana y controlador de la lista de digimons de cada usuario.
-- Jesús Santos Baquero
-    - Capacidad del programa de acceso a los datos de la API.
-    - Ventana y controlador de “DigimonJDialog” y los diálogos y controladores que desciende de este.
-- Jose Carlos Domínguez Figueiras
-    - Gestión de usuarios (inicio de sesión, creación de los mismos, manejo de errores, almacenamiento de los usuarios).
-    - Ventana y controlador de la inicio de sesión.
-- Tareas realizadas en su mayoría por todos los integrantes:
-    - Toma de decisiones, distribución del trabajo, diseño estilístico de la aplicación, sugerencias y ayudas mutuas en las tareas de los demás, captura de errores, creación del README. 
-
-## Conclusiones
-
-Con este proyecto, el equipo aprendio a manejar los datos de las apis, aplicandolos a una aplicación, la cual funciona correctamente según los criterios que nosotros mismos definimos.
-
-Cada miembro ha invertido aproximadamente 27 horas, contando horas de clase y horas de trabajo en casa.
-
-Nos hemos percatado que el emplear material externo ( la api ) puede ser tanto beneficioso como contraproducente, pues es requerido el invertir tiempo en comprender su funcionamiento y el idear un empleo correcto de el mismo para adquirir los resultados deseados, pero de igual manera el hacer uso de una api tambien favorece a que podamos orientar nuestros esfuerzos cara aumentar funcionalidades con las que dispone el usuario final.
-
-## Autores
-- Adán Otero López/Anonymous180937642012
-- Jesús Santos Baquero/JesusSB06
-- Jose Carlos Domínguez Figueiras/a24josedf
-
-
+It is a class project with no commercial purpose. Digimon and its images belong to their owners; the data comes from
+[Digi-API](https://digi-api.com).
